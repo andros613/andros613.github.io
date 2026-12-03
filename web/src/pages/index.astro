@@ -1,7 +1,16 @@
 ---
 import Layout from '../layouts/Layout.astro';
 
-const tools = [
+interface Tool {
+  icon: string;
+  title: string;
+  description: string;
+  href: string;
+  quote?: { hebrew: string; english: string; cite: string; citeUrl: string };
+  reflection?: string;
+}
+
+const tools: Tool[] = [
   {
     icon: '🎵',
     title: 'Niggun Saloon',
@@ -20,6 +29,20 @@ const tools = [
     description: 'Audio lectures on Tanya by Rabbi Wagner with synchronized word-by-word transcription.',
     href: '/ask-the-rabbi/',
   },
+  {
+    icon: '⏱️',
+    title: 'Toastmasters Timer',
+    description: 'A big, color-coded speech timer for the Toastmasters Timer role, with a meeting agenda, notes, and Markdown/PDF reports.',
+    href: '/toastmasters-timer/',
+    quote: {
+      hebrew: 'וְעוֹד יֵשׁ לְכָל נֶפֶשׁ אֱלֹהִית שְׁלֹשָׁה לְבוּשִׁים',
+      english: '“…every divine soul (nefesh Elokit) possesses three garments … thought, speech, and action…”',
+      cite: 'Tanya, ch. 4',
+      citeUrl: 'https://www.chabad.org/library/tanya/tanya_cdo/aid/7883/jewish/Chapter-4.htm',
+    },
+    reflection:
+      'Speech is one of the ways the soul shows itself to the world. Refining how we speak strengthens who we are, and lets more of our unique gifts and our humanity come through.',
+  },
 ];
 ---
 <Layout title="Jewish Learning">
@@ -32,8 +55,30 @@ const tools = [
         <div class="tool-card-icon">{tool.icon}</div>
         <h2>{tool.title}</h2>
         <p>{tool.description}</p>
+        {tool.quote && (
+          <blockquote class="tool-card-quote" cite={tool.quote.citeUrl}>
+            <p class="tool-card-quote-he" lang="he" dir="rtl">{tool.quote.hebrew}</p>
+            <p>{tool.quote.english}</p>
+            <cite>— {tool.quote.cite}</cite>
+          </blockquote>
+        )}
+        {tool.reflection && <p class="tool-card-reflection">{tool.reflection}</p>}
         <div class="tool-card-arrow">Open →</div>
       </a>
     ))}
   </div>
 </Layout>
+
+<style>
+  .tool-card-quote {
+    margin: 0.25rem 0 0;
+    padding: 0.5rem 0.75rem;
+    border-left: 3px solid var(--color-accent);
+    background: var(--color-tag-bg);
+    border-radius: 0 6px 6px 0;
+  }
+  .tool-card-quote p { color: var(--color-text); font-style: italic; }
+  .tool-card-quote .tool-card-quote-he { font-family: var(--font-hebrew); font-style: normal; font-size: 1rem; }
+  .tool-card-quote cite { display: block; font-size: 0.78rem; color: var(--color-muted); font-style: normal; margin-top: 0.2rem; }
+  .tool-card-reflection { font-style: italic; }
+</style>
