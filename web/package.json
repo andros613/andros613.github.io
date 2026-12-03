@@ -13,7 +13,7 @@
     "build:embeddings": "node scripts/build-embeddings.mjs"
   },
   "dependencies": {
-    "@andros613/theme": "^1.1.0",
+    "@andros613/theme": "^1.2.0",
     "astro": "^6.1.5"
   },
   "devDependencies": {
